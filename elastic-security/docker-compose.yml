@@ -1,0 +1,18 @@
+version: "3"
+services:
+  collector-elastic-security:
+    image: openaev/collector-elastic-security:latest
+    environment:
+      - OPENAEV_URL=http://openaev:8080
+      - OPENAEV_TOKEN=${OPENAEV_ADMIN_TOKEN}
+      - COLLECTOR_ID=elastic-security--0b13e3f7-5c9e-46f5-acc4-33032e9b4921
+      - COLLECTOR_NAME=Elastic Security
+      - COLLECTOR_PERIOD=PT60S
+      - COLLECTOR_LOG_LEVEL=info
+      - COLLECTOR_PLATFORM=EDR
+      - ELASTIC_URL=http://10.0.4.98:9200
+      - ELASTIC_API_KEY=${ELASTIC_API_KEY}
+      - ELASTIC_ALERTS_INDEX=.alerts-security.alerts-default
+      - ELASTIC_TIME_WINDOW=PT45M
+      - ELASTIC_VERIFY_TLS=false
+    restart: always

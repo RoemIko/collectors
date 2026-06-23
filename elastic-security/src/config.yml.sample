@@ -1,0 +1,28 @@
+openaev:
+  url: "http://change.me"
+  token: "ChangeMe"
+# tenant_id: "ChangeMe"
+
+collector:
+  id: "ChangeMe"
+  name: "Elastic Security"
+  platform: "SIEM"
+  period: 'PT1M'
+  log_level: "info"
+
+elastic_security:
+  url: "http://elastic.company.com:9200"
+  api_key: "ChangeMe"
+  # Base URL of Kibana (not Elasticsearch); used for clickable trace links to
+  # the Security alerts view. If omitted, derived from `url` by mapping :9200 to :5601.
+  kibana_url: "http://elastic.company.com:5601"
+  alerts_index: ".alerts-security.alerts-default"
+  # Raw endpoint events index/data-stream. The implant identity (oaev-implant-...)
+  # only reliably appears here, not in the alert documents; used to correlate
+  # alerts back to an inject via the process tree.
+  events_index: ".ds-logs-endpoint.events.*"
+  time_window: "PT45M"
+  verify_tls: true
+  max_retry: 3
+  offset: "PT30S"
+  # query_template: ""
