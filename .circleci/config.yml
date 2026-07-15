@@ -76,6 +76,14 @@ jobs:
           working_directory: ~/openaev/palo-alto-cortex-xdr
           name: Tests for palo-alto-cortex-xdr collector
           command: poetry run pytest
+      - run:
+          working_directory: ~/openaev/palo-alto-cortex-xsoar
+          name: Install dependencies for palo-alto-cortex-xsoar
+          command: poetry run pip install pytest factory-boy pyoaev msticpy
+      - run:
+          working_directory: ~/openaev/palo-alto-cortex-xsoar
+          name: Tests for palo-alto-cortex-xsoar collector
+          command: poetry run pytest
   build_docker_images:
     working_directory: ~/openaev
     docker:
@@ -228,6 +236,58 @@ jobs:
             docker save -o ~/openaev/images/collector-splunk-es openaev/collector-splunk-es:${CIRCLE_SHA1}
             docker save -o ~/openaev/images/collector-splunk-es-ubi9 openaev/collector-splunk-es:${CIRCLE_SHA1}-ubi9
       - run:
+          working_directory: ~/openaev/logrhythm
+          name: Build Docker image openaev/collector-logrhythm
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-logrhythm:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-logrhythm:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else 
+              docker build --pull --progress=plain -t openaev/collector-logrhythm:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-logrhythm:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-logrhythm openaev/collector-logrhythm:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-logrhythm-ubi9 openaev/collector-logrhythm:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/elastic
+          name: Build Docker image openaev/collector-elastic
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-elastic:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-elastic:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else 
+              docker build --pull --progress=plain -t openaev/collector-elastic:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-elastic:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-elastic openaev/collector-elastic:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-elastic-ubi9 openaev/collector-elastic:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/netwitness
+          name: Build Docker image openaev/collector-netwitness
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-netwitness:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-netwitness:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else 
+              docker build --pull --progress=plain -t openaev/collector-netwitness:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-netwitness:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-netwitness openaev/collector-netwitness:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-netwitness-ubi9 openaev/collector-netwitness:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/qradar
+          name: Build Docker image openaev/collector-qradar
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-qradar:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-qradar:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else 
+              docker build --pull --progress=plain -t openaev/collector-qradar:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-qradar:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-qradar openaev/collector-qradar:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-qradar-ubi9 openaev/collector-qradar:${CIRCLE_SHA1}-ubi9
+      - run:
           working_directory: ~/openaev/openaev
           name: Build Docker image openaev/collector-openaev
           command: |
@@ -305,6 +365,95 @@ jobs:
             fi
             docker save -o ~/openaev/images/collector-palo-alto-cortex-xdr openaev/collector-palo-alto-cortex-xdr:${CIRCLE_SHA1}
             docker save -o ~/openaev/images/collector-palo-alto-cortex-xdr-ubi9 openaev/collector-palo-alto-cortex-xdr:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/palo-alto-cortex-xsoar
+          name: Build Docker image openaev/collector-palo-alto-cortex-xsoar
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else 
+              docker build --pull --progress=plain -t openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+              docker save -o ~/openaev/images/collector-palo-alto-cortex-xsoar openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}
+              docker save -o ~/openaev/images/collector-palo-alto-cortex-xsoar-ubi9 openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/cisco-ai-defense
+          name: Build Docker image openaev/collector-cisco-ai-defense
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-cisco-ai-defense:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-cisco-ai-defense:${CIRCLE_SHA1} .
+            fi
+            docker save -o ~/openaev/images/collector-cisco-ai-defense openaev/collector-cisco-ai-defense:${CIRCLE_SHA1}
+      - run:
+          working_directory: ~/openaev/hiddenlayer
+          name: Build Docker image openaev/collector-hiddenlayer
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-hiddenlayer:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-hiddenlayer:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-hiddenlayer:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-hiddenlayer:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-hiddenlayer openaev/collector-hiddenlayer:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-hiddenlayer-ubi9 openaev/collector-hiddenlayer:${CIRCLE_SHA1}-ubi9
+      - run:
+          working_directory: ~/openaev/lakera-guard
+          name: Build Docker image openaev/collector-lakera-guard
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-lakera-guard:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-lakera-guard:${CIRCLE_SHA1} .
+            fi
+            docker save -o ~/openaev/images/collector-lakera-guard openaev/collector-lakera-guard:${CIRCLE_SHA1}
+      - run:
+          working_directory: ~/openaev/mitre-atlas
+          name: Build Docker image openaev/collector-mitre-atlas
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-mitre-atlas:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-mitre-atlas:${CIRCLE_SHA1} .
+            fi
+            docker save -o ~/openaev/images/collector-mitre-atlas openaev/collector-mitre-atlas:${CIRCLE_SHA1}
+      - run:
+          working_directory: ~/openaev/prisma-airs
+          name: Build Docker image openaev/collector-prisma-airs
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-prisma-airs:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-prisma-airs:${CIRCLE_SHA1} .
+            fi
+            docker save -o ~/openaev/images/collector-prisma-airs openaev/collector-prisma-airs:${CIRCLE_SHA1}
+      - run:
+          working_directory: ~/openaev/prompt-security
+          name: Build Docker image openaev/collector-prompt-security
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-prompt-security:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-prompt-security:${CIRCLE_SHA1} .
+            fi
+            docker save -o ~/openaev/images/collector-prompt-security openaev/collector-prompt-security:${CIRCLE_SHA1}
+      - run:
+          working_directory: ~/openaev/xtm-one
+          name: Build Docker image openaev/collector-xtm-one
+          command: |
+            if [[ "${CIRCLE_BRANCH}" == "main" ]]; then
+              docker build --pull --progress=plain -t openaev/collector-xtm-one:${CIRCLE_SHA1} --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+              docker build --pull --progress=plain -t openaev/collector-xtm-one:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 --build-arg PYOAEV_GIT_BRANCH_OVERRIDE="${CIRCLE_BRANCH}" .
+            else
+              docker build --pull --progress=plain -t openaev/collector-xtm-one:${CIRCLE_SHA1} .
+              docker build --pull --progress=plain -t openaev/collector-xtm-one:${CIRCLE_SHA1}-ubi9 -f Dockerfile_ubi9 .
+            fi
+            docker save -o ~/openaev/images/collector-xtm-one openaev/collector-xtm-one:${CIRCLE_SHA1}
+            docker save -o ~/openaev/images/collector-xtm-one-ubi9 openaev/collector-xtm-one:${CIRCLE_SHA1}-ubi9
       - persist_to_workspace:
           root: ~/openaev
           paths:
@@ -414,6 +563,31 @@ jobs:
             docker tag openaev/collector-splunk-es:${CIRCLE_SHA1}-ubi9 openaev/collector-splunk-es:${IMAGETAG}-ubi9
             docker tag openaev/collector-splunk-es:${CIRCLE_SHA1}-ubi9 openbas/collector-splunk-es:${IMAGETAG}-ubi9
             
+            docker image load < collector-logrhythm
+            docker tag openaev/collector-logrhythm:${CIRCLE_SHA1} openaev/collector-logrhythm:${IMAGETAG}
+            docker tag openaev/collector-logrhythm:${CIRCLE_SHA1} openbas/collector-logrhythm:${IMAGETAG}
+            docker image load < collector-logrhythm-ubi9
+            docker tag openaev/collector-logrhythm:${CIRCLE_SHA1}-ubi9 openaev/collector-logrhythm:${IMAGETAG}-ubi9
+            docker tag openaev/collector-logrhythm:${CIRCLE_SHA1}-ubi9 openbas/collector-logrhythm:${IMAGETAG}-ubi9
+            docker image load < collector-elastic
+            docker tag openaev/collector-elastic:${CIRCLE_SHA1} openaev/collector-elastic:${IMAGETAG}
+            docker tag openaev/collector-elastic:${CIRCLE_SHA1} openbas/collector-elastic:${IMAGETAG}
+            docker image load < collector-elastic-ubi9
+            docker tag openaev/collector-elastic:${CIRCLE_SHA1}-ubi9 openaev/collector-elastic:${IMAGETAG}-ubi9
+            docker tag openaev/collector-elastic:${CIRCLE_SHA1}-ubi9 openbas/collector-elastic:${IMAGETAG}-ubi9
+            docker image load < collector-netwitness
+            docker tag openaev/collector-netwitness:${CIRCLE_SHA1} openaev/collector-netwitness:${IMAGETAG}
+            docker tag openaev/collector-netwitness:${CIRCLE_SHA1} openbas/collector-netwitness:${IMAGETAG}
+            docker image load < collector-netwitness-ubi9
+            docker tag openaev/collector-netwitness:${CIRCLE_SHA1}-ubi9 openaev/collector-netwitness:${IMAGETAG}-ubi9
+            docker tag openaev/collector-netwitness:${CIRCLE_SHA1}-ubi9 openbas/collector-netwitness:${IMAGETAG}-ubi9
+            docker image load < collector-qradar
+            docker tag openaev/collector-qradar:${CIRCLE_SHA1} openaev/collector-qradar:${IMAGETAG}
+            docker tag openaev/collector-qradar:${CIRCLE_SHA1} openbas/collector-qradar:${IMAGETAG}
+            docker image load < collector-qradar-ubi9
+            docker tag openaev/collector-qradar:${CIRCLE_SHA1}-ubi9 openaev/collector-qradar:${IMAGETAG}-ubi9
+            docker tag openaev/collector-qradar:${CIRCLE_SHA1}-ubi9 openbas/collector-qradar:${IMAGETAG}-ubi9
+            
             docker image load < collector-openaev
             docker tag openaev/collector-openaev:${CIRCLE_SHA1} openaev/collector-openaev:${IMAGETAG}
             docker tag openaev/collector-openaev:${CIRCLE_SHA1} openbas/collector-openbas:${IMAGETAG}
@@ -455,7 +629,42 @@ jobs:
             docker image load < collector-palo-alto-cortex-xdr-ubi9
             docker tag openaev/collector-palo-alto-cortex-xdr:${CIRCLE_SHA1}-ubi9 openaev/collector-palo-alto-cortex-xdr:${IMAGETAG}-ubi9
             docker tag openaev/collector-palo-alto-cortex-xdr:${CIRCLE_SHA1}-ubi9 openbas/collector-palo-alto-cortex-xdr:${IMAGETAG}-ubi9
-            
+
+            docker image load < collector-palo-alto-cortex-xsoar
+            docker tag openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1} openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG}
+            docker tag openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1} openbas/collector-palo-alto-cortex-xsoar:${IMAGETAG}
+            docker image load < collector-palo-alto-cortex-xsoar-ubi9
+            docker tag openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}-ubi9 openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG}-ubi9
+            docker tag openaev/collector-palo-alto-cortex-xsoar:${CIRCLE_SHA1}-ubi9 openbas/collector-palo-alto-cortex-xsoar:${IMAGETAG}-ubi9
+
+            docker image load < collector-cisco-ai-defense
+            docker tag openaev/collector-cisco-ai-defense:${CIRCLE_SHA1} openaev/collector-cisco-ai-defense:${IMAGETAG}
+            docker tag openaev/collector-cisco-ai-defense:${CIRCLE_SHA1} openbas/collector-cisco-ai-defense:${IMAGETAG}
+            docker image load < collector-hiddenlayer
+            docker tag openaev/collector-hiddenlayer:${CIRCLE_SHA1} openaev/collector-hiddenlayer:${IMAGETAG}
+            docker tag openaev/collector-hiddenlayer:${CIRCLE_SHA1} openbas/collector-hiddenlayer:${IMAGETAG}
+            docker image load < collector-hiddenlayer-ubi9
+            docker tag openaev/collector-hiddenlayer:${CIRCLE_SHA1}-ubi9 openaev/collector-hiddenlayer:${IMAGETAG}-ubi9
+            docker tag openaev/collector-hiddenlayer:${CIRCLE_SHA1}-ubi9 openbas/collector-hiddenlayer:${IMAGETAG}-ubi9
+            docker image load < collector-lakera-guard
+            docker tag openaev/collector-lakera-guard:${CIRCLE_SHA1} openaev/collector-lakera-guard:${IMAGETAG}
+            docker tag openaev/collector-lakera-guard:${CIRCLE_SHA1} openbas/collector-lakera-guard:${IMAGETAG}
+            docker image load < collector-mitre-atlas
+            docker tag openaev/collector-mitre-atlas:${CIRCLE_SHA1} openaev/collector-mitre-atlas:${IMAGETAG}
+            docker tag openaev/collector-mitre-atlas:${CIRCLE_SHA1} openbas/collector-mitre-atlas:${IMAGETAG}
+            docker image load < collector-prisma-airs
+            docker tag openaev/collector-prisma-airs:${CIRCLE_SHA1} openaev/collector-prisma-airs:${IMAGETAG}
+            docker tag openaev/collector-prisma-airs:${CIRCLE_SHA1} openbas/collector-prisma-airs:${IMAGETAG}
+            docker image load < collector-prompt-security
+            docker tag openaev/collector-prompt-security:${CIRCLE_SHA1} openaev/collector-prompt-security:${IMAGETAG}
+            docker tag openaev/collector-prompt-security:${CIRCLE_SHA1} openbas/collector-prompt-security:${IMAGETAG}
+            docker image load < collector-xtm-one
+            docker tag openaev/collector-xtm-one:${CIRCLE_SHA1} openaev/collector-xtm-one:${IMAGETAG}
+            docker tag openaev/collector-xtm-one:${CIRCLE_SHA1} openbas/collector-xtm-one:${IMAGETAG}
+            docker image load < collector-xtm-one-ubi9
+            docker tag openaev/collector-xtm-one:${CIRCLE_SHA1}-ubi9 openaev/collector-xtm-one:${IMAGETAG}-ubi9
+            docker tag openaev/collector-xtm-one:${CIRCLE_SHA1}-ubi9 openbas/collector-xtm-one:${IMAGETAG}-ubi9
+
             echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
             docker push openaev/collector-mitre-attack:${IMAGETAG}
             docker push openaev/collector-mitre-attack:${IMAGETAG}-ubi9
@@ -497,6 +706,22 @@ jobs:
             docker push openaev/collector-splunk-es:${IMAGETAG}-ubi9
             docker push openbas/collector-splunk-es:${IMAGETAG}
             docker push openbas/collector-splunk-es:${IMAGETAG}-ubi9
+            docker push openaev/collector-logrhythm:${IMAGETAG}
+            docker push openaev/collector-logrhythm:${IMAGETAG}-ubi9
+            docker push openbas/collector-logrhythm:${IMAGETAG}
+            docker push openbas/collector-logrhythm:${IMAGETAG}-ubi9
+            docker push openaev/collector-elastic:${IMAGETAG}
+            docker push openaev/collector-elastic:${IMAGETAG}-ubi9
+            docker push openbas/collector-elastic:${IMAGETAG}
+            docker push openbas/collector-elastic:${IMAGETAG}-ubi9
+            docker push openaev/collector-netwitness:${IMAGETAG}
+            docker push openaev/collector-netwitness:${IMAGETAG}-ubi9
+            docker push openbas/collector-netwitness:${IMAGETAG}
+            docker push openbas/collector-netwitness:${IMAGETAG}-ubi9
+            docker push openaev/collector-qradar:${IMAGETAG}
+            docker push openaev/collector-qradar:${IMAGETAG}-ubi9
+            docker push openbas/collector-qradar:${IMAGETAG}
+            docker push openbas/collector-qradar:${IMAGETAG}-ubi9
             docker push openaev/collector-openaev:${IMAGETAG}
             docker push openaev/collector-openaev:${IMAGETAG}-ubi9
             docker push openbas/collector-openbas:${IMAGETAG}
@@ -521,7 +746,28 @@ jobs:
             docker push openaev/collector-palo-alto-cortex-xdr:${IMAGETAG}-ubi9
             docker push openbas/collector-palo-alto-cortex-xdr:${IMAGETAG}
             docker push openbas/collector-palo-alto-cortex-xdr:${IMAGETAG}-ubi9
-
+            docker push openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG}
+            docker push openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG}-ubi9
+            docker push openbas/collector-palo-alto-cortex-xsoar:${IMAGETAG}
+            docker push openbas/collector-palo-alto-cortex-xsoar:${IMAGETAG}-ubi9
+            docker push openaev/collector-cisco-ai-defense:${IMAGETAG}
+            docker push openbas/collector-cisco-ai-defense:${IMAGETAG}
+            docker push openaev/collector-hiddenlayer:${IMAGETAG}
+            docker push openaev/collector-hiddenlayer:${IMAGETAG}-ubi9
+            docker push openbas/collector-hiddenlayer:${IMAGETAG}
+            docker push openbas/collector-hiddenlayer:${IMAGETAG}-ubi9
+            docker push openaev/collector-lakera-guard:${IMAGETAG}
+            docker push openbas/collector-lakera-guard:${IMAGETAG}
+            docker push openaev/collector-mitre-atlas:${IMAGETAG}
+            docker push openbas/collector-mitre-atlas:${IMAGETAG}
+            docker push openaev/collector-prisma-airs:${IMAGETAG}
+            docker push openbas/collector-prisma-airs:${IMAGETAG}
+            docker push openaev/collector-prompt-security:${IMAGETAG}
+            docker push openbas/collector-prompt-security:${IMAGETAG}
+            docker push openaev/collector-xtm-one:${IMAGETAG}
+            docker push openaev/collector-xtm-one:${IMAGETAG}-ubi9
+            docker push openbas/collector-xtm-one:${IMAGETAG}
+            docker push openbas/collector-xtm-one:${IMAGETAG}-ubi9
             if [ "${IS_LATEST}" == "true" ]
             then
               docker tag openaev/collector-mitre-attack:${IMAGETAG} openaev/collector-mitre-attack:latest
@@ -544,6 +790,14 @@ jobs:
               docker tag openaev/collector-sentinelone:${IMAGETAG} openbas/collector-sentinelone:latest
               docker tag openaev/collector-splunk-es:${IMAGETAG} openaev/collector-splunk-es:latest
               docker tag openaev/collector-splunk-es:${IMAGETAG} openbas/collector-splunk-es:latest
+              docker tag openaev/collector-logrhythm:${IMAGETAG} openaev/collector-logrhythm:latest
+              docker tag openaev/collector-logrhythm:${IMAGETAG} openbas/collector-logrhythm:latest
+              docker tag openaev/collector-elastic:${IMAGETAG} openaev/collector-elastic:latest
+              docker tag openaev/collector-elastic:${IMAGETAG} openbas/collector-elastic:latest
+              docker tag openaev/collector-netwitness:${IMAGETAG} openaev/collector-netwitness:latest
+              docker tag openaev/collector-netwitness:${IMAGETAG} openbas/collector-netwitness:latest
+              docker tag openaev/collector-qradar:${IMAGETAG} openaev/collector-qradar:latest
+              docker tag openaev/collector-qradar:${IMAGETAG} openbas/collector-qradar:latest
               docker tag openaev/collector-openaev:${IMAGETAG} openaev/collector-openaev:latest
               docker tag openaev/collector-openaev:${IMAGETAG} openbas/collector-openbas:latest
               docker tag openaev/collector-microsoft-azure:${IMAGETAG} openaev/collector-microsoft-azure:latest
@@ -556,6 +810,22 @@ jobs:
               docker tag openaev/collector-google-workspace:${IMAGETAG} openbas/collector-google-workspace:latest
               docker tag openaev/collector-palo-alto-cortex-xdr:${IMAGETAG} openaev/collector-palo-alto-cortex-xdr:latest
               docker tag openaev/collector-palo-alto-cortex-xdr:${IMAGETAG} openbas/collector-palo-alto-cortex-xdr:latest
+              docker tag openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG} openaev/collector-palo-alto-cortex-xsoar:latest
+              docker tag openaev/collector-palo-alto-cortex-xsoar:${IMAGETAG} openbas/collector-palo-alto-cortex-xsoar:latest
+              docker tag openaev/collector-cisco-ai-defense:${IMAGETAG} openaev/collector-cisco-ai-defense:latest
+              docker tag openaev/collector-cisco-ai-defense:${IMAGETAG} openbas/collector-cisco-ai-defense:latest
+              docker tag openaev/collector-hiddenlayer:${IMAGETAG} openaev/collector-hiddenlayer:latest
+              docker tag openaev/collector-hiddenlayer:${IMAGETAG} openbas/collector-hiddenlayer:latest
+              docker tag openaev/collector-lakera-guard:${IMAGETAG} openaev/collector-lakera-guard:latest
+              docker tag openaev/collector-lakera-guard:${IMAGETAG} openbas/collector-lakera-guard:latest
+              docker tag openaev/collector-mitre-atlas:${IMAGETAG} openaev/collector-mitre-atlas:latest
+              docker tag openaev/collector-mitre-atlas:${IMAGETAG} openbas/collector-mitre-atlas:latest
+              docker tag openaev/collector-prisma-airs:${IMAGETAG} openaev/collector-prisma-airs:latest
+              docker tag openaev/collector-prisma-airs:${IMAGETAG} openbas/collector-prisma-airs:latest
+              docker tag openaev/collector-prompt-security:${IMAGETAG} openaev/collector-prompt-security:latest
+              docker tag openaev/collector-prompt-security:${IMAGETAG} openbas/collector-prompt-security:latest
+              docker tag openaev/collector-xtm-one:${IMAGETAG} openaev/collector-xtm-one:latest
+              docker tag openaev/collector-xtm-one:${IMAGETAG} openbas/collector-xtm-one:latest
 
               docker push openaev/collector-mitre-attack:latest
               docker push openbas/collector-mitre-attack:latest
@@ -577,6 +847,14 @@ jobs:
               docker push openbas/collector-sentinelone:latest
               docker push openaev/collector-splunk-es:latest
               docker push openbas/collector-splunk-es:latest
+              docker push openaev/collector-logrhythm:latest
+              docker push openbas/collector-logrhythm:latest
+              docker push openaev/collector-elastic:latest
+              docker push openbas/collector-elastic:latest
+              docker push openaev/collector-netwitness:latest
+              docker push openbas/collector-netwitness:latest
+              docker push openaev/collector-qradar:latest
+              docker push openbas/collector-qradar:latest
               docker push openaev/collector-openaev:latest
               docker push openbas/collector-openbas:latest
               docker push openaev/collector-microsoft-azure:latest
@@ -589,6 +867,22 @@ jobs:
               docker push openbas/collector-google-workspace:latest
               docker push openaev/collector-palo-alto-cortex-xdr:latest
               docker push openbas/collector-palo-alto-cortex-xdr:latest
+              docker push openaev/collector-palo-alto-cortex-xsoar:latest
+              docker push openbas/collector-palo-alto-cortex-xsoar:latest
+              docker push openaev/collector-cisco-ai-defense:latest
+              docker push openbas/collector-cisco-ai-defense:latest
+              docker push openaev/collector-hiddenlayer:latest
+              docker push openbas/collector-hiddenlayer:latest
+              docker push openaev/collector-lakera-guard:latest
+              docker push openbas/collector-lakera-guard:latest
+              docker push openaev/collector-mitre-atlas:latest
+              docker push openbas/collector-mitre-atlas:latest
+              docker push openaev/collector-prisma-airs:latest
+              docker push openbas/collector-prisma-airs:latest
+              docker push openaev/collector-prompt-security:latest
+              docker push openbas/collector-prompt-security:latest
+              docker push openaev/collector-xtm-one:latest
+              docker push openbas/collector-xtm-one:latest
             fi
       - slack/notify:
           event: fail
